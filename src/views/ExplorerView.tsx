@@ -22,6 +22,12 @@ import { NoteRibbon } from "../components/NoteRibbon";
 import { PatternStrip } from "../components/explorer/PatternStrip";
 import { Onboarding } from "../components/explorer/Onboarding";
 import { PlayButton } from "../components/explorer/PlayButton";
+import { ClariiPreview } from "../components/ClariiPreview";
+
+// 3D 미리보기(GLB) 운지 id. 기준층 자연음 일곱 개만 연결한다. 높은 도, 반음, 옥타브 층은 아직 없다.
+const PREVIEW_3D_ID: Record<string, string> = {
+  do: "low-c4", re: "low-d4", mi: "low-e4", fa: "low-f4", sol: "low-g4", la: "low-a4", si: "low-b4",
+};
 
 const TONE_EMOJI = { flute: "🪈", sax: "🎷", synth: "🎹" } as const;
 
@@ -40,6 +46,7 @@ export function ExplorerView() {
   const preExploreRef = useRef(current);
 
   const resolved = resolveNote(current.noteId, current.layer, current.accidental);
+  const preview3dId = current.layer === 0 && !current.accidental ? PREVIEW_3D_ID[current.noteId] ?? null : null;
   const semitone = current.accidental ? SEMITONE_BY_PC[resolved.pc] : null;
   const hasCross = !!semitone && semitone.cross.length > 0;
   const effMethod: "accidental" | "cross" = hasCross && showAdvanced ? method : "accidental";
@@ -262,6 +269,11 @@ export function ExplorerView() {
         </div>
       )}
       {!explore && patternOn && <PatternStrip />}
+      {!explore && preview3dId && (
+        <div className="mb-1 flex justify-end">
+          <ClariiPreview fingeringId={preview3dId} />
+        </div>
+      )}
 
       {/* 본문: 운지 + (악보|배너) + 엘리베이터 */}
       <div className="flex min-h-0 flex-1 gap-2">

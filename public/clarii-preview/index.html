@@ -1,0 +1,145 @@
+<title>클라리 미니 손 3D와 사진</title>
+<meta name="claude:search" content="클라리 미니(Robkoo Clarii mini)를 쥔 두 손의 앱용 GLB 파일을 그대로 열어 보는 화면. 계이름, 옥타브 키, 운지를 고르면 두 손의 뼈가 움직여 키를 누른다. 운지 102개(C3~C7의 49음), 손가락 동작 12개, 천천히 보기, 뼈 보기, 휴대폰 속도 재기, 고른 운지를 네 방향에서 그린 투명 PNG 255장(정면, 왼손, 오른손, 뒤쪽 엄지, 옥타브 키), 파일 목록과 검사한 값, three.js에서 쓰는 코드가 있다. 1단계와 2단계 결과. 구상 화면은 클라리 미니 양손 3D 2판.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 구상 화면(클라리 미니 양손 3D 2판)과 같은 글꼴, 색, 배치 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1522);--ink:light-dark(#10162b,#eef2fb);--sub:light-dark(#465069,#abb6cf);--line:light-dark(#d5dcea,#2d3852);--soft:light-dark(#f0f4fb,#182136);--acc:light-dark(#0a7670,#3ccfc4);--on:light-dark(#fff,#04211e);--wash:light-dark(#d9f2ef,#123b3c);--gold:light-dark(#7d570a,#e5c069);--key:light-dark(#1b2136,#050810);--sky:radial-gradient(90% 85% at 50% 38%,#d3e1fd,#a9c2f5 58%,#86a6ea);--pad:max(5vw,16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+main{max-width:1360px;margin:0 auto;padding:clamp(26px,3vw,36px) var(--pad) 88px}
+h1{font-size:clamp(32px,4.2vw,46px);line-height:1.16;letter-spacing:-.025em;font-weight:700;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.3;letter-spacing:-.018em;font-weight:700;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}.lead{color:var(--sub);max-width:none;line-height:1.65;margin-bottom:22px;text-wrap:pretty}
+a{color:var(--acc);text-underline-offset:3px}code{font:500 .92em ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;background:var(--soft);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);cursor:pointer;min-height:44px;border-radius:10px;padding:0 12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,pre:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}button:disabled{opacity:.55;cursor:default}
+section{margin-top:clamp(56px,7vw,88px)}
+
+/* 3D 화면 */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 416px;gap:36px;align-items:start;margin-top:0}
+#stage{position:sticky;top:16px;height:clamp(540px,calc(100svh - 212px),760px);border-radius:18px;overflow:hidden;background:var(--sky);color:#10162b;isolation:isolate}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y!important;cursor:grab}#stage canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;z-index:3}#wait p{margin:0;font-weight:500}#wbar{width:min(240px,60vw);height:8px;accent-color:#0a7670}
+#win{position:absolute;left:14px;top:14px;width:clamp(112px,25%,184px);aspect-ratio:1;border:2px solid #fff;z-index:2;background:rgb(255 255 255/.12)}
+#win button{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;display:flex;align-items:flex-end}#win span{font-size:14px;font-weight:600;line-height:1;background:#fff;color:#10162b;padding:7px 9px}
+#stage.nowin #win{display:none}#stage[data-v=left] #win{left:auto;right:14px;top:auto;bottom:80px}
+#rate{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;padding:9px 14px;border-radius:8px;background:#10162b;color:#fff;font-weight:600;font-size:15px;line-height:1.3;z-index:2;white-space:nowrap;font-variant-numeric:tabular-nums}
+#views{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:2px;z-index:2;background:#fff;padding:4px;border-radius:14px;max-width:calc(100% - 20px)}
+#views button{border:0;font-size:15px;font-weight:500;padding:0 clamp(8px,1.4vw,16px);white-space:nowrap;border-radius:10px;color:#10162b}#views button[aria-pressed=true]{background:#10162b;color:#fff}
+.panel{display:grid;gap:22px;min-width:0}.lab{font-size:15px;font-weight:600;margin:0 0 8px;display:flex;justify-content:space-between;gap:12px;max-width:none}.lab small{font-size:14px;font-weight:400;color:var(--sub)}
+.now{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:0;max-width:none}#nname{font-size:clamp(38px,4vw,52px);line-height:1.15;font-weight:700;letter-spacing:-.03em}#ninfo{color:var(--sub);font-size:17px;font-variant-numeric:tabular-nums}#ninfo code{font-size:14px;margin-left:4px;color:var(--ink)}
+#hint{margin:6px 0 0;min-height:5.1em;font-size:16px}
+#oct{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#oct button{min-height:60px;padding:6px 4px;font-weight:600;line-height:1.25;font-size:16px}#oct small{display:block;font-weight:400;font-size:13px;opacity:.86}
+#keys{display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:74px 64px;border-radius:10px}
+#keys button{padding:0;border-radius:0 0 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.2}
+#keys .w{grid-row:1/3;background:light-dark(#fff,#dfe5f2);color:#10162b;border-color:light-dark(#aeb8cd,#6d7892);margin-right:-1px;padding-bottom:9px;font-weight:600}#keys .w small{font-size:13px;font-weight:400;color:#465069;font-variant-numeric:tabular-nums}
+#keys .b{grid-row:1/2;z-index:1;background:var(--key);background-clip:padding-box;border:0 solid transparent;border-width:0 5px;color:#fff;font-size:14px;padding-bottom:8px}
+#keys button[aria-pressed=true]{background-color:#0fa39b;color:#04211e}#keys .w[aria-pressed=true] small{color:#04211e}
+#ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start;min-height:94px}#ways button{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;font-size:14px;line-height:1.2;text-align:left}#ways b{font-weight:500}#ways u{text-decoration:none;color:var(--gold);font-weight:600}#ways button[aria-pressed=true] u{color:inherit}
+.dots{display:inline-flex;align-items:center;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}.dots i.on{background:currentColor}.dots em{font-style:normal;min-width:11px;text-align:center;font-weight:700;font-size:14px;line-height:10px}
+#pads{display:grid;gap:8px}.row{display:grid;grid-template-columns:52px repeat(5,48px);gap:8px;align-items:center}.row span{font-size:15px;color:var(--sub)}.row button{width:48px;height:48px;padding:0;font-weight:600}.row .round{border-radius:50%;border:2px solid light-dark(#b58a35,#d3a94f)}.row .round[aria-pressed=true]{border-color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{font-size:16px;font-weight:500;padding:0 14px}
+
+/* 고른 운지의 PNG: 한 장에 네 방향을 이어 붙인 그림(450+600+600+450)을 나눠 보여 준다 */
+#four{display:grid;grid-template-columns:3fr 4fr 4fr 3fr;gap:14px;margin-top:22px}#four figure{margin:0;min-width:0}#four .p{background:var(--sky);border-radius:14px;overflow:hidden;position:relative}#four .p::before{content:"";position:absolute;inset:0;background-image:var(--u);background-repeat:no-repeat;background-size:auto 100%;background-position:var(--x) 0}
+#four .t{aspect-ratio:3/4}#four .q{aspect-ratio:1}#four figcaption{margin:9px 2px 0;font-weight:600;line-height:1.4}#four code{display:inline-block;font-size:13px;font-weight:500;color:var(--sub);margin-top:3px}.note{margin:16px 0 0;color:var(--sub);min-height:1.7em}
+
+/* 아래의 글과 표 */
+.asks{list-style:none;counter-reset:a;margin:18px 0 0;padding:0;display:grid;gap:18px;max-width:76ch}.asks li{counter-increment:a;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}.asks li::before{content:counter(a);width:34px;height:34px;border-radius:50%;background:var(--wash);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:16px;line-height:1}.asks div{padding-top:2px}.asks b{font-weight:600}
+#shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px;margin-top:22px}#shots button{display:block;padding:0;border:0;background:none;color:var(--ink);text-align:left;min-height:0;border-radius:12px;line-height:1.45}#shots img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--sky);border-radius:12px}#shots b{display:block;font-weight:600;margin:9px 2px 0}#shots small{display:block;margin:0 2px;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}#shots button[aria-pressed=true] img{outline:3px solid var(--acc);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55;margin:18px 0 0}th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}thead th{font-weight:600;color:var(--sub);font-size:15px;border-bottom:2px solid var(--ink)}tbody th{font-weight:600;width:34%}td:last-child,th:last-child{padding-right:0}td.r{white-space:nowrap}.new{font-weight:600}.checks{max-width:920px}
+pre{margin:18px 0 0;padding:18px 20px;border-radius:12px;background:var(--soft);overflow-x:auto;font:14px/1.7 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;white-space:pre;word-break:normal;max-width:920px}pre code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+.plain{margin:16px 0 0;padding-left:1.2em;max-width:76ch}.plain li{margin-bottom:10px;padding-left:.2em}
+@media (max-width:1080px){.bench{grid-template-columns:minmax(0,1fr) 380px;gap:24px}.row{grid-template-columns:48px repeat(5,46px);gap:6px}#shots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:860px){
+ .bench{grid-template-columns:minmax(0,1fr);gap:20px}#stage{top:env(safe-area-inset-top,0px);height:min(54svh,480px);min-height:340px;z-index:4;margin-inline:calc(var(--pad)*-1);border-radius:0}
+ #win{left:10px;top:10px;width:112px}#stage[data-v=left] #win{right:10px;bottom:70px;width:104px}#views{bottom:8px}#views button{font-size:14px;padding:0 9px}#rate{bottom:68px}
+ .row{grid-template-columns:52px repeat(5,minmax(44px,52px))}#hint{min-height:3.4em}
+ table,tbody,tr,th,td{display:block;width:auto}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody tr{padding:13px 0;border-bottom:1px solid var(--line)}tbody th{width:auto;border:0;padding:0 0 4px;font-size:17px}td{border:0;padding:2px 0;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px}td::before{content:attr(data-l);color:var(--sub);font-weight:400}td:empty{display:none}
+}
+@media (max-width:760px){#four{grid-template-columns:1fr 1fr}#four figure:nth-child(4){order:-1}#four figure:nth-child(1){order:-2}}
+@media (max-width:640px){#shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}#shots small{font-size:14px;line-height:1.35}pre{padding:14px 16px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<main>
+<h1>클라리 미니 손 3D와 사진</h1>
+<p class="lead">음을 고르거나 키를 누르면 두 손의 뼈가 움직여 그 운지를 짚습니다. 아래에는 같은 운지의 사진 그림이 나옵니다. 3D 화면은 끌어서 돌릴 수 있습니다.</p>
+
+<section class="bench" aria-label="3D로 보는 운지">
+  <div id="stage">
+    <div id="wait" role="status"><p id="wtext">두 손을 불러오는 중입니다.</p><progress id="wbar" max="1" value="0" aria-label="불러온 정도"></progress></div>
+    <div id="win"><button type="button" id="frame" aria-label="뒤쪽의 왼손 엄지를 크게 보기"><span>뒤쪽 엄지</span></button></div>
+    <div id="rate" role="status" hidden></div>
+    <div id="views" role="group" aria-label="보는 방향"></div>
+  </div>
+  <div class="panel">
+    <div aria-live="polite"><p class="now"><span id="nname">도</span><span id="ninfo"></span></p><p id="hint"></p></div>
+    <div><p class="lab">옥타브 키 <small>뒤쪽, 왼손 엄지</small></p><div id="oct" role="group" aria-label="왼손 엄지로 누르는 옥타브 키"></div></div>
+    <div><p class="lab">계이름</p><div id="keys" role="group" aria-label="계이름"></div></div>
+    <div><p class="lab">이 음을 내는 방법 <small id="wn"></small></p><div id="ways" role="group" aria-label="이 음을 내는 방법"></div></div>
+    <div><p class="lab">키를 직접 누르기 <small>위에서부터 1번</small></p><div id="pads"></div></div>
+    <div class="tools"><button type="button" id="play" aria-pressed="false">차례로 보기</button><button type="button" id="slow" aria-pressed="false">천천히</button><button type="button" id="bones" aria-pressed="false">뼈 보기</button><button type="button" id="ghost" aria-pressed="false">악기 숨기기</button><button type="button" id="speed">속도 재기</button></div>
+  </div>
+</section>
+
+<section aria-label="고른 운지의 PNG">
+<h2>고른 운지의 PNG</h2>
+<p>4K 피부가 든 블렌더용 파일로 그린 그림입니다. 보낸 파일은 바탕이 투명하고, 여기에는 작게 줄인 그림을 실었습니다. 위에서 음을 바꾸면 그림도 바뀝니다.</p>
+<div id="four" aria-live="polite"></div>
+<p id="fnote" class="note"></p>
+</section>
+
+<section>
+<h2>대표 운지 12가지</h2>
+<p>그림을 누르면 3D와 위의 그림이 그 운지로 바뀝니다. 숫자는 위에서부터 센 키의 번호입니다.</p>
+<div id="shots"></div>
+</section>
+
+<section>
+<h2>봐 주실 것</h2>
+<ol class="asks">
+<li><div><b>PNG의 모습.</b> 빛과 피부색, 누른 키의 청록색이 앱에 쓰기에 괜찮은지 봐 주세요. 옥타브 키 그림에는 엄지에 가린 키를 알아보도록 테두리를 그려 넣었습니다. 끊긴 선은 엄지 밑에 있는 부분입니다.</div></li>
+<li><div><b>휴대폰에서의 속도.</b> 휴대폰으로 이 화면을 열고 ‘속도 재기’를 눌러, 나온 숫자를 대화 창에 적어 주세요. 1초에 30장 이상이면 끊김 없이 보입니다. 그보다 작으면 앱용 파일을 더 가볍게 만들겠습니다.</div></li>
+<li><div><b>실물 악기의 치수.</b> 맨 위 둥근 키의 한가운데에서 여섯 번째 둥근 키의 한가운데까지 159mm이면 지금 모형이 맞습니다. 다르면 GLB와 PNG를 모두 같은 이름으로 다시 만들어야 합니다.</div></li>
+</ol>
+</section>
+
+<section>
+<h2>파일</h2>
+<p>대화로 보낸 파일입니다. 크기는 압축을 푼 값입니다.</p>
+<table><thead><tr><th scope="col">이름</th><th scope="col">크기</th><th scope="col">내용</th></tr></thead><tbody id="files"></tbody></table>
+</section>
+
+<section>
+<h2>검사한 값</h2>
+<p>만든 파일을 다시 열어 잰 값입니다. 거리와 깊이는 여러 자세 가운데 가장 나쁜 값을 적었습니다.</p>
+<table class="checks"><thead><tr><th scope="col">점검</th><th scope="col">기준</th><th scope="col">결과</th></tr></thead><tbody id="checks"></tbody></table>
+</section>
+
+<section>
+<h2>앱에서 쓰는 법</h2>
+<p>three.js에서 손을 움직이는 코드입니다. 빛과 카메라까지 넣은 예는 사양 문서에 있습니다.</p>
+<pre tabindex="0" role="region" aria-label="three.js 코드"><code id="code"></code></pre>
+</section>
+
+<section>
+<h2>밝혀 둘 점과 자료</h2>
+<ul class="plain">
+<li>악기의 치수는 제조사 사진에서 잰 값입니다. 실물을 재지 않았습니다.</li>
+<li>♯ 키와 ♭ 키를 누르는 손가락은 설명서에 나오지 않아 왼손 새끼손가락으로 만들었습니다.</li>
+<li>‘소리 확인’으로 표시한 운지 두 개는 옛 설명서(V2.2)에만 있어 악기로 소리를 확인해야 합니다.</li>
+<li>피부의 색과 주름은 계산으로 만든 무늬이고, 실제 사람을 찍은 것이 아닙니다.</li>
+<li>이 화면은 작업용 컴퓨터의 크롬에서만 확인했습니다. 실제 휴대폰의 속도는 재지 못했습니다.</li>
+<li>구상과 전후 비교: <a href="https://claude.ai/artifact/FK3yWxsFzXhRAtuze9TPch">클라리 미니 양손 3D 2판</a></li>
+<li>손의 형태는 Meta의 MHR(Apache-2.0)을 바탕으로 했고, 3D 엔진은 three.js(MIT)입니다. 자세한 이용 조건은 <a href="./LICENSES.txt">LICENSES.txt</a>에 있습니다.</li>
+</ul>
+</section>
+</main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="./js/app.js"></script>
