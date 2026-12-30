@@ -1,0 +1,1140 @@
+[
+{
+"id": "low-c4",
+"midi": 60,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"R4"
+]
+},
+{
+"id": "chromatic-cs4-v1",
+"midi": 61,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3",
+"R4"
+]
+},
+{
+"id": "chromatic-cs4-v2",
+"midi": 61,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"L3",
+"FLAT",
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "low-d4",
+"midi": 62,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "chromatic-ds4-v1",
+"midi": 63,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R4"
+]
+},
+{
+"id": "chromatic-ds4-v2",
+"midi": 63,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "chromatic-ds4-v3",
+"midi": 63,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"L3",
+"FLAT",
+"R1",
+"R2"
+]
+},
+{
+"id": "low-e4",
+"midi": 64,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2"
+]
+},
+{
+"id": "low-f4",
+"midi": 65,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1"
+]
+},
+{
+"id": "chromatic-fs4-v1",
+"midi": 66,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R2"
+]
+},
+{
+"id": "chromatic-fs4-v2",
+"midi": 66,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1"
+]
+},
+{
+"id": "chromatic-fs4-v3",
+"midi": 66,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"L3",
+"FLAT"
+]
+},
+{
+"id": "low-g4",
+"midi": 67,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"L3"
+]
+},
+{
+"id": "chromatic-gs4-v1",
+"midi": 68,
+"kind": "기본",
+"keys": [
+"L1",
+"L2",
+"R1"
+]
+},
+{
+"id": "chromatic-gs4-v2",
+"midi": 68,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP"
+]
+},
+{
+"id": "chromatic-gs4-v3",
+"midi": 68,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"FLAT"
+]
+},
+{
+"id": "low-a4",
+"midi": 69,
+"kind": "기본",
+"keys": [
+"L1",
+"L2"
+]
+},
+{
+"id": "chromatic-as4-v1",
+"midi": 70,
+"kind": "기본",
+"keys": [
+"L1",
+"L3"
+]
+},
+{
+"id": "chromatic-as4-v2",
+"midi": 70,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"R1"
+]
+},
+{
+"id": "chromatic-as4-v3",
+"midi": 70,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"L2",
+"SHARP"
+]
+},
+{
+"id": "chromatic-as4-v4",
+"midi": 70,
+"kind": "다른 운지",
+"keys": [
+"L1",
+"FLAT"
+]
+},
+{
+"id": "low-b4",
+"midi": 71,
+"kind": "기본",
+"keys": [
+"L1"
+]
+},
+{
+"id": "low-c5-default",
+"midi": 72,
+"kind": "기본",
+"keys": [
+"L2"
+]
+},
+{
+"id": "high-c5-express-v1",
+"midi": 72,
+"kind": "Express",
+"keys": [
+"R1",
+"R2",
+"R3",
+"R4"
+]
+},
+{
+"id": "high-c5-express-v2",
+"midi": 72,
+"kind": "Express",
+"keys": [
+"L3",
+"R1",
+"R2",
+"R3",
+"R4"
+]
+},
+{
+"id": "high-c5-express-v3",
+"midi": 72,
+"kind": "Express",
+"keys": [
+"L2",
+"R1",
+"R2",
+"R3",
+"R4"
+]
+},
+{
+"id": "high-c5-express-v4",
+"midi": 72,
+"kind": "Express",
+"keys": [
+"L1",
+"R1",
+"R2",
+"R3",
+"R4"
+]
+},
+{
+"id": "high-c5-express-v5",
+"midi": 72,
+"kind": "Express",
+"keys": [
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"R4"
+]
+},
+{
+"id": "chromatic-cs5-v1",
+"midi": 73,
+"kind": "Express",
+"keys": []
+},
+{
+"id": "high-d5-express-v1",
+"midi": 74,
+"kind": "Express",
+"keys": [
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "high-d5-express-v2",
+"midi": 74,
+"kind": "Express",
+"keys": [
+"L3",
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "high-d5-express-v3",
+"midi": 74,
+"kind": "Express",
+"keys": [
+"L2",
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "high-d5-express-v4",
+"midi": 74,
+"kind": "Express",
+"keys": [
+"L1",
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "high-d5-express-v5",
+"midi": 74,
+"kind": "Express",
+"keys": [
+"L2",
+"L3",
+"R1",
+"R2",
+"R3"
+]
+},
+{
+"id": "chromatic-ds5-v1",
+"midi": 75,
+"kind": "Express",
+"keys": [
+"R1",
+"R2",
+"R4"
+]
+},
+{
+"id": "chromatic-ds5-v2",
+"midi": 75,
+"kind": "Express",
+"keys": [
+"L3",
+"R1",
+"R2",
+"R4"
+]
+},
+{
+"id": "chromatic-ds5-v3",
+"midi": 75,
+"kind": "Express",
+"keys": [
+"L2",
+"R1",
+"R2",
+"R4"
+]
+},
+{
+"id": "chromatic-ds5-v4",
+"midi": 75,
+"kind": "Express",
+"keys": [
+"L1",
+"R1",
+"R2",
+"R4"
+]
+},
+{
+"id": "chromatic-ds5-v5",
+"midi": 75,
+"kind": "Express",
+"keys": [
+"L2",
+"L3",
+"R1",
+"R2",
+"R4"
+]
+},
+{
+"id": "high-e5-express-v1",
+"midi": 76,
+"kind": "Express",
+"keys": [
+"R1",
+"R2"
+]
+},
+{
+"id": "high-e5-express-v2",
+"midi": 76,
+"kind": "Express",
+"keys": [
+"L3",
+"R1",
+"R2"
+]
+},
+{
+"id": "high-e5-express-v3",
+"midi": 76,
+"kind": "Express",
+"keys": [
+"L2",
+"R1",
+"R2"
+]
+},
+{
+"id": "high-e5-express-v4",
+"midi": 76,
+"kind": "Express",
+"keys": [
+"L1",
+"R1",
+"R2"
+]
+},
+{
+"id": "high-e5-express-v5",
+"midi": 76,
+"kind": "Express",
+"keys": [
+"L2",
+"L3",
+"R1",
+"R2"
+]
+},
+{
+"id": "high-f5-express-v1",
+"midi": 77,
+"kind": "Express",
+"keys": [
+"R1"
+]
+},
+{
+"id": "high-f5-express-v2",
+"midi": 77,
+"kind": "Express",
+"keys": [
+"L3",
+"R1"
+]
+},
+{
+"id": "high-f5-express-v3",
+"midi": 77,
+"kind": "Express",
+"keys": [
+"L2",
+"R1"
+]
+},
+{
+"id": "high-f5-express-v4",
+"midi": 77,
+"kind": "Express",
+"keys": [
+"L2",
+"L3",
+"R1"
+]
+},
+{
+"id": "chromatic-fs5-v1",
+"midi": 78,
+"kind": "Express",
+"keys": [
+"R2"
+]
+},
+{
+"id": "chromatic-fs5-v2",
+"midi": 78,
+"kind": "Express",
+"keys": [
+"L3",
+"R2"
+]
+},
+{
+"id": "chromatic-fs5-v3",
+"midi": 78,
+"kind": "Express",
+"keys": [
+"L2",
+"R2"
+]
+},
+{
+"id": "chromatic-fs5-v4",
+"midi": 78,
+"kind": "Express",
+"keys": [
+"L1",
+"R2"
+]
+},
+{
+"id": "chromatic-fs5-v5",
+"midi": 78,
+"kind": "Express",
+"keys": [
+"L2",
+"L3",
+"R2"
+]
+},
+{
+"id": "high-g5-express-v1",
+"midi": 79,
+"kind": "Express",
+"keys": [
+"L3"
+]
+},
+{
+"id": "octave-down-c3",
+"midi": 48,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"R4",
+"DOWN"
+]
+},
+{
+"id": "octave-down-cs3",
+"midi": 49,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3",
+"R4",
+"DOWN"
+]
+},
+{
+"id": "octave-down-d3",
+"midi": 50,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"DOWN"
+]
+},
+{
+"id": "octave-down-ds3",
+"midi": 51,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3",
+"DOWN"
+]
+},
+{
+"id": "octave-down-e3",
+"midi": 52,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"DOWN"
+]
+},
+{
+"id": "octave-down-f3",
+"midi": 53,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"DOWN"
+]
+},
+{
+"id": "octave-down-fs3",
+"midi": 54,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R2",
+"DOWN"
+]
+},
+{
+"id": "octave-down-g3",
+"midi": 55,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"DOWN"
+]
+},
+{
+"id": "octave-down-gs3",
+"midi": 56,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"R1",
+"DOWN"
+]
+},
+{
+"id": "octave-down-a3",
+"midi": 57,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"DOWN"
+]
+},
+{
+"id": "octave-down-as3",
+"midi": 58,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L3",
+"DOWN"
+]
+},
+{
+"id": "octave-down-b3",
+"midi": 59,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"DOWN"
+]
+},
+{
+"id": "octave-down-c4",
+"midi": 60,
+"kind": "옥타브 키",
+"keys": [
+"L2",
+"DOWN"
+]
+},
+{
+"id": "octave-up-c5",
+"midi": 72,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"R4",
+"UP"
+]
+},
+{
+"id": "octave-up-cs5",
+"midi": 73,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3",
+"R4",
+"UP"
+]
+},
+{
+"id": "octave-up-d5",
+"midi": 74,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"UP"
+]
+},
+{
+"id": "octave-up-ds5",
+"midi": 75,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3",
+"UP"
+]
+},
+{
+"id": "octave-up-e5",
+"midi": 76,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"UP"
+]
+},
+{
+"id": "octave-up-f5",
+"midi": 77,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"UP"
+]
+},
+{
+"id": "octave-up-fs5",
+"midi": 78,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R2",
+"UP"
+]
+},
+{
+"id": "octave-up-g5",
+"midi": 79,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"UP"
+]
+},
+{
+"id": "octave-up-gs5",
+"midi": 80,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"R1",
+"UP"
+]
+},
+{
+"id": "octave-up-a5",
+"midi": 81,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"UP"
+]
+},
+{
+"id": "octave-up-as5",
+"midi": 82,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L3",
+"UP"
+]
+},
+{
+"id": "octave-up-b5",
+"midi": 83,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"UP"
+]
+},
+{
+"id": "octave-up-c6",
+"midi": 84,
+"kind": "옥타브 키",
+"keys": [
+"L2",
+"UP"
+]
+},
+{
+"id": "octave-ok-c6",
+"midi": 84,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"R4",
+"OK"
+]
+},
+{
+"id": "octave-ok-cs6",
+"midi": 85,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3",
+"R4",
+"OK"
+]
+},
+{
+"id": "octave-ok-d6",
+"midi": 86,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"R3",
+"OK"
+]
+},
+{
+"id": "octave-ok-ds6",
+"midi": 87,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"SHARP",
+"R1",
+"R2",
+"R3",
+"OK"
+]
+},
+{
+"id": "octave-ok-e6",
+"midi": 88,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R2",
+"OK"
+]
+},
+{
+"id": "octave-ok-f6",
+"midi": 89,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"OK"
+]
+},
+{
+"id": "octave-ok-fs6",
+"midi": 90,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R2",
+"OK"
+]
+},
+{
+"id": "octave-ok-g6",
+"midi": 91,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"L3",
+"OK"
+]
+},
+{
+"id": "octave-ok-gs6",
+"midi": 92,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"R1",
+"OK"
+]
+},
+{
+"id": "octave-ok-a6",
+"midi": 93,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L2",
+"OK"
+]
+},
+{
+"id": "octave-ok-as6",
+"midi": 94,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"L3",
+"OK"
+]
+},
+{
+"id": "octave-ok-b6",
+"midi": 95,
+"kind": "옥타브 키",
+"keys": [
+"L1",
+"OK"
+]
+},
+{
+"id": "octave-ok-c7",
+"midi": 96,
+"kind": "옥타브 키",
+"keys": [
+"L2",
+"OK"
+]
+},
+{
+"id": "express-e3",
+"midi": 52,
+"kind": "Express",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R3",
+"R4"
+]
+},
+{
+"id": "express-f3",
+"midi": 53,
+"kind": "Express",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R1",
+"R4"
+]
+},
+{
+"id": "express-fs3",
+"midi": 54,
+"kind": "Express",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R2",
+"R4"
+]
+},
+{
+"id": "express-g3",
+"midi": 55,
+"kind": "Express",
+"keys": [
+"L1",
+"L2",
+"L3",
+"R4"
+]
+},
+{
+"id": "express-gs3",
+"midi": 56,
+"kind": "Express",
+"keys": [
+"L1",
+"L2",
+"R1",
+"R4"
+]
+},
+{
+"id": "express-a3",
+"midi": 57,
+"kind": "Express",
+"keys": [
+"L1",
+"L2",
+"R4"
+]
+},
+{
+"id": "express-as3",
+"midi": 58,
+"kind": "Express",
+"keys": [
+"L1",
+"L3",
+"R4"
+]
+},
+{
+"id": "express-b3",
+"midi": 59,
+"kind": "Express",
+"keys": [
+"L1",
+"R4"
+]
+},
+{
+"id": "express-cs4",
+"midi": 61,
+"kind": "Express",
+"keys": [
+"R4"
+]
+}
+]

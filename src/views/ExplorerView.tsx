@@ -23,11 +23,8 @@ import { PatternStrip } from "../components/explorer/PatternStrip";
 import { Onboarding } from "../components/explorer/Onboarding";
 import { PlayButton } from "../components/explorer/PlayButton";
 import { ClariiPreview } from "../components/ClariiPreview";
+import { find3dFingeringId } from "../data/clarii3d";
 
-// 3D 미리보기(GLB) 운지 id. 기준층 자연음 일곱 개만 연결한다. 높은 도, 반음, 옥타브 층은 아직 없다.
-const PREVIEW_3D_ID: Record<string, string> = {
-  do: "low-c4", re: "low-d4", mi: "low-e4", fa: "low-f4", sol: "low-g4", la: "low-a4", si: "low-b4",
-};
 
 const TONE_EMOJI = { flute: "🪈", sax: "🎷", synth: "🎹" } as const;
 
@@ -46,10 +43,16 @@ export function ExplorerView() {
   const preExploreRef = useRef(current);
 
   const resolved = resolveNote(current.noteId, current.layer, current.accidental);
-  const preview3dId = current.layer === 0 && !current.accidental ? PREVIEW_3D_ID[current.noteId] ?? null : null;
   const semitone = current.accidental ? SEMITONE_BY_PC[resolved.pc] : null;
   const hasCross = !!semitone && semitone.cross.length > 0;
   const effMethod: "accidental" | "cross" = hasCross && showAdvanced ? method : "accidental";
+  const preview3dId = find3dFingeringId(
+    resolved.midi,
+    current.layer,
+    current.accidental,
+    effMethod,
+    effMethod === "cross" && semitone ? semitone.cross[crossIndex] : undefined,
+  );
 
   const selection: NoteSelection = useMemo(
     () => ({ ...current, method: effMethod, crossIndex }),
