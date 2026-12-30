@@ -40,6 +40,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        // 3D 미리보기 파일은 사용자가 열 때만 받는다. 사전 캐시와 내비게이션 대체에서 제외한다.
+        globIgnores: ["clarii-preview/**"],
+        navigateFallbackDenylist: [/^\/clarii-preview\//],
         runtimeCaching: [
           {
             // Pretendard CDN 폰트 오프라인 캐시
